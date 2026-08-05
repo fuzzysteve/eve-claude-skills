@@ -19,3 +19,7 @@ Copy (or symlink) a skill directory into your Claude Code skills folder, e.g.:
 ```bash
 cp -r eve-esi eve-sde ~/.claude/skills/
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
