@@ -3,7 +3,8 @@
 Pulled directly from `/home/scripts/jsonl-evesde/Load.py`'s `LOADERS` list —
 this is the authoritative map of which JSONL file(s) feed which loader module,
 and which SQL tables that module owns. If this ever looks out of date, that
-file is the source of truth; re-read it.
+file is the source of truth; re-read it. For each table's actual columns, see
+[columns.md](columns.md).
 
 | Module | Source JSONL files | DB tables |
 |---|---|---|
