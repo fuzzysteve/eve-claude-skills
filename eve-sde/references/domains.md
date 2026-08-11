@@ -1,7 +1,9 @@
 # SDE Data Domains
 
-The SDE isn't one flat table — it's ~140 tables across a handful of
-conceptual domains. This covers the major ones and how their tables relate.
+The SDE isn't one flat table — it's 176 tables across a handful of
+conceptual domains. This covers the major ones and how their tables relate;
+see the "Other domains" section below for newer, smaller domains not
+detailed here.
 Column names below are verified against
 `/home/scripts/jsonl-evesde/tableloader/tables.py`; see
 [table-map.md](table-map.md) for the full JSONL→table list.
@@ -141,6 +143,33 @@ in ESI location data) for the same celestial.
 - **`planetResources`/`planetSchematics*`**: Planetary Interaction — what
   resources a planet type yields, and PI factory schematics (inputs/outputs,
   analogous in shape to the blueprint activity tables above).
+
+## Other domains
+
+Smaller/newer domains, added in the loader's per-file split — see
+[table-map.md](table-map.md) for exact tables and [columns.md](columns.md)
+for their schemas rather than duplicating that detail here:
+
+- **Industry facilities/filters**: `ramActivities`, `ramAssemblyLines`,
+  `ramInstallationTypeContents`, `indModifierSources`, `indTargetFilters*` —
+  station/structure-side manufacturing mechanics, distinct from the
+  blueprint-side `industryActivity*` tables above.
+- **Station operations**: `staOperations`, `staOperationServices`,
+  `staOperationTypes`, `staStandingsRestrictions` — what a station *does*
+  (repair, market, cloning, ...) and standing requirements to use it.
+- **Corporation roles**: `crpRoleGroups`, `crpRoles`, `crpRoleRoleGroups` —
+  the in-game corp member permission system.
+- **Accounting**: `acctEntryTypes` — wallet journal entry type definitions.
+- **Fighters**: `fighterAbilities`, `fighterAbilitiesByType`.
+- **Schools/career**: `chrSchools`, `chrSchoolCareerAgents`,
+  `chrSchoolStartingStations`, `chrSchoolMap`, `skillPlans*`,
+  `expertSystems*` — new-player career agent/school content.
+- **Type effects / system mechanics**: `aplProximityEffects`,
+  `proximityTraps`, `linkWithShip*`, `sysDbuffEmitters*`, `sysWideEffects*`,
+  `metenoxMoonDrills` — area-of-effect and system-wide buff/debuff mechanics.
+- **Notifications**: `ntfTypes` — in-game notification type definitions.
+- **`skinrSkinSlotToMaterial`**: extends the `skinr*` customization system
+  above, mapping slots to allowed materials.
 
 ## What's *not* in the SDE
 

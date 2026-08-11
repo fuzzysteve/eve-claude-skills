@@ -7,7 +7,7 @@ just faster to stream-parse than nested multi-document YAML.
 
 ## File layout
 
-`/opt/sde/files/*.jsonl` — 79 files, named by domain:
+`/opt/sde/files/*.jsonl` — 102 files, named by domain:
 `types.jsonl`, `groups.jsonl`, `categories.jsonl`, `dogmaAttributes.jsonl`,
 `dogmaEffects.jsonl`, `blueprints.jsonl`, `mapSolarSystems.jsonl`,
 `npcCorporations.jsonl`, `certificates.jsonl`, `skins.jsonl`, etc. See

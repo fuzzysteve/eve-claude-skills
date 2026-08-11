@@ -47,9 +47,15 @@ unless testing a specific loader module in isolation.
 ## Full automated pipeline
 
 ```bash
-./run-conversion.sh            # checks for a new SDE build, skips if unchanged
-./run-conversion.sh --force    # runs the full pipeline regardless
+./run-conversion.sh              # checks for a new SDE build, skips if unchanged
+./run-conversion.sh --force      # runs the full pipeline regardless
+./run-conversion.sh --reprocess  # skips download; reloads from the SDE already on disk
 ```
+
+`--reprocess` is for after fixing/adding a loader — it re-runs the load
+against files already present, diffing `git diff HEAD~1` in the SDE's local
+git history to figure out which JSONL files changed (or a full load if
+there's no previous commit).
 
 Downloads the latest CCP SDE release, commits it to a local git history (so
 update-mode diffing works), runs `Load.py` per configured DB target, exports
