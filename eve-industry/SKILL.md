@@ -62,3 +62,9 @@ looks stale — CCP tunes tax/index numbers periodically).
   nullsec/wormhole refineries — they cannot be run from highsec.
   [references/production-chains.md](references/production-chains.md)
 - Cancelling a job returns nothing — no material or installation-cost refund.
+- Structure/rig ME/TE/cost bonuses are exact, queryable numbers via
+  `indModifierSources` + `dgmTypeAttributes` — don't estimate them. And don't
+  confuse that table with `ramActivities`/`ramInstallationTypeContents`,
+  which model the legacy NPC-station/POS system, not modern structures.
+  [references/me-te.md](references/me-te.md),
+  [references/sde-tables.md](references/sde-tables.md)

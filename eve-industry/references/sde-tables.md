@@ -73,3 +73,42 @@ These are the base (ME0, no bonuses) numbers — plug the material total into
 the [job cost formula](job-cost.md) as "estimated item value" input, and
 apply ME/skill/structure bonuses per [me-te.md](me-te.md) before treating
 either number as what a real job will actually consume/take.
+
+## Facility/structure bonus tables (new since the loader's per-file split)
+
+The eve-sde loader restructuring added several industry-adjacent tables.
+Only one of them matters for modern player industry math — the rest are
+**legacy/vestigial systems** left over from the old NPC-station and
+POS-assembly-line era. Don't cross-reference them as if they describe
+today's Upwell structures:
+
+- **`indModifierSources`** — the table that actually matters. Maps a
+  structure typeID → `(activityName, modifierType, dogmaAttributeID)`,
+  telling you which dogma attribute on that structure drives its
+  material/time/cost bonus for each activity. See
+  [me-te.md](me-te.md#looking-up-exact-bonus-numbers-sde-verified-dont-guess)
+  for the exact attribute IDs and worked numbers.
+- **`indTargetFilters`/`indTargetFilterCategories`/`indTargetFilterGroups`** —
+  catalog of named scopes (`Small T1 Ships`, `Capital Components`, `Hybrid
+  Reactions`, ...) used to describe what a rig bonus applies to, resolved to
+  `invCategories`/`invGroups` IDs. Also current/relevant.
+- **`ramActivities`/`ramAssemblyLines`/`ramAssemblyLineTypeDetailPerGroup`/
+  `ramInstallationTypeContents`** — the **old NPC-station and POS
+  assembly-line system**. Verified against `eve.db`: modern Upwell
+  structures (Raitaru, Azbel, Sotiyo, ...) do **not** appear in
+  `ramInstallationTypeContents` at all — only old outpost/array typeIDs do
+  (Equipment Assembly Array, Research Laboratory, Caldari Research Outpost,
+  ...). Don't use these tables for current player structure math; use
+  `indModifierSources` instead.
+  - **Gotcha**: `ramActivities.activityID` is a *different ID space* from
+    `industryActivity.activityID` despite the shared column name — in
+    `ramActivities`, `9` = "Reactions". In `industryActivity` (the one that
+    matters — see the `activityID` mapping above), reactions are `11`, and
+    `9` doesn't appear at all. Never assume these two `activityID` columns
+    are interchangeable.
+- **`staOperations`/`staOperationTypes`/`staOperationServices`/
+  `staStandingsRestrictions`** — NPC station *economic flavor* data (which
+  simulated "sector" — agriculture, mining, manufacturing, ... — an NPC
+  station belongs to, used for backstory/name generation). Not part of the
+  player industry system at all; safe to ignore for job-cost or production
+  questions.

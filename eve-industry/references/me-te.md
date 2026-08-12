@@ -33,6 +33,55 @@ blueprint's own skill list, not just your general industry skills.
   structure size (larger structures give more).
   - Structures can add further bonuses on top via fitted rigs.
 
+### Looking up exact bonus numbers (SDE-verified, don't guess)
+
+The qualitative "1% material, 15-30% time" above is the general rule, but the
+*exact* per-structure numbers are queryable rather than estimated, via two
+tables added in the SDE loader's per-file split:
+
+**Base structure bonus** — `indModifierSources` maps a structure's typeID to
+which dogma attribute drives which activity/modifier-type combo:
+
+```sql
+SELECT typeID, activityName, modifierType, dogmaAttributeID
+FROM indModifierSources WHERE typeID = 35825;  -- Raitaru
+```
+
+`dogmaAttributeID` is always one of: `2600` (`strEngMatBonus`, material),
+`2601` (`strEngCostBonus`, job-installation-cost), `2602`
+(`strEngTimeBonus`, time). Join to `dgmTypeAttributes` for the actual
+multiplier (verified against `eve.db`):
+
+| Structure | material (2600) | cost (2601) | time (2602) |
+|---|---|---|---|
+| Raitaru  | 0.99 (-1%) | 0.97 (-3%) | 0.85 (-15%) |
+| Azbel    | 0.99 (-1%) | 0.96 (-4%) | 0.80 (-20%) |
+| Sotiyo   | 0.99 (-1%) | 0.95 (-5%) | 0.70 (-30%) |
+
+These are multiplicative factors (0.85 = "×0.85", i.e. -15%), not percentages
+to subtract by hand.
+
+**Rig bonuses** are a *separate* additive layer on top, using different
+attributes on the rig's own typeID — `attributeEngRigMatBonus`,
+`attributeEngRigCostBonus`, `attributeEngRigTimeBonus` (percentage points,
+e.g. `-2.0` = -2%). Rig bonuses **scale up in lower security space**, via
+`hiSecModifier`/`lowSecModifier`/`nullSecModifier` attributes on the same
+typeID (e.g. a T1 small-ship ME rig: highsec ×1.0, lowsec ×1.9, null/WH
+×2.1 applied to the base -2%). Always check which space you're building in
+before assuming a rig's headline number applies as-is.
+
+Rigs are scope-restricted by ship/item group — `indTargetFilters` +
+`indTargetFilterCategories`/`indTargetFilterGroups` is the catalog of what a
+given scope name (`Small T1 Ships`, `Capital Components`, `Hybrid
+Reactions`, ...) actually covers, e.g. "Small T1 Ships" =
+`invGroups.groupID` 25/31/420 (Frigate/Shuttle/Destroyer). Use it to confirm
+a rig you're pricing actually applies to the item you're building, rather
+than assuming from the rig's name alone.
+
+Full column-level schema for all of these: see `eve-sde`'s
+[columns.md](../../eve-sde/references/columns.md) (modules
+`industrymodifiersources`, `industrytargetfilters`).
+
 ## Running jobs
 
 1. Pick the blueprint in the Industry window.
